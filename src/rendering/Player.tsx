@@ -10,11 +10,16 @@ import PlayerModel from "./PlayerModel"
 import * as THREE from "three"
 import { useSphere } from "@react-three/cannon"
 
+
+const PLAYER_RADIUS = 0.55
+const PLAYER_MODEL_SCALE = 0.42
+
+
 const Player = forwardRef<THREE.Object3D | null>((_, externalRef) => {
   const [ref, api] = useSphere(() => ({
     mass: 1,
-    position: [0, 5, 0],
-    args: [1],
+    position: [0, 3, 0],
+    args: [PLAYER_RADIUS],
     linearDamping: 0.9,
     fixedRotation: true,
   }))
@@ -78,7 +83,9 @@ const Player = forwardRef<THREE.Object3D | null>((_, externalRef) => {
 
   return (
     <mesh ref={ref}>
-      <PlayerModel />
+      <group position={[0, -PLAYER_RADIUS, 0]}>
+        <PlayerModel scale={PLAYER_MODEL_SCALE} />
+      </group>
     </mesh>
   )
 })

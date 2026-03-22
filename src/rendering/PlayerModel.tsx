@@ -3,7 +3,13 @@ import { useEffect, useRef } from "react"
 import { useInput } from "../state/useInput"
 import * as THREE from "three"
 
-export default function PlayerModel() {
+type PlayerModelProps = {
+  scale?: number
+}
+
+export default function PlayerModel({
+  scale = 1,
+}: PlayerModelProps) {
   const group = useRef<THREE.Group>(null!)
 
   const { scene, animations } = useGLTF("/models/player-opt.glb")
@@ -37,5 +43,5 @@ export default function PlayerModel() {
     }
   }, [isMoving, actions])
 
-  return <primitive ref={group} object={scene} scale={1} />
+  return <primitive ref={group} object={scene} scale={scale} />
 }
