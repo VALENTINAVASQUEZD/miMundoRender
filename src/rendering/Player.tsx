@@ -10,8 +10,10 @@ import PlayerModel from "./PlayerModel"
 import * as THREE from "three"
 import { useSphere } from "@react-three/cannon"
 
+
 const PLAYER_RADIUS = 0.55
 const PLAYER_MODEL_SCALE = 0.42
+
 
 const Player = forwardRef<THREE.Object3D | null>((_, externalRef) => {
   const [ref, api] = useSphere(() => ({
