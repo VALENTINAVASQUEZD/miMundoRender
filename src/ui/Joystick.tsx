@@ -1,6 +1,12 @@
 import { useRef, useState } from "react"
 
-export default function Joystick({ onMove }: any) {
+type JoystickProps = {
+  onMove: (x: number, y: number) => void
+}
+
+export default function Joystick({
+  onMove,
+}: JoystickProps) {
   const baseRef = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
 
@@ -59,7 +65,7 @@ export default function Joystick({ onMove }: any) {
         borderRadius: "50%",
         background: "rgba(255,255,255,0.3)",
         touchAction: "none",
-        cursor: "pointer"
+        cursor: "pointer",
       }}
     />
   )
