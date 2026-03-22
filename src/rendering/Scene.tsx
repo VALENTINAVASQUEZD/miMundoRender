@@ -19,7 +19,7 @@ function GroundTest() {
 }
 
 export default function Scene() {
-  const playerRef = useRef<THREE.Mesh>(null!)
+  const playerRef = useRef<THREE.Object3D | null>(null)
 
   return (
     <>

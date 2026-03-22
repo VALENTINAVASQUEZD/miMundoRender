@@ -16,7 +16,7 @@ window.addEventListener("keyup", (e) => {
 })
 
 // 👇 Exponer globalmente
-;(window as any).keyState = keyState
+window.keyState = keyState
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
