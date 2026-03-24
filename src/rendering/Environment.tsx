@@ -4,28 +4,38 @@ import * as THREE from "three"
 import Collider from "./Collider"
 
 export default function Environment() {
-  const { scene } = useGLTF("/models/environment.glb")
+  const { scene } = useGLTF("/models/environment6.glb")
 
-  const meshes = useMemo(() => {
-    const list: THREE.Mesh[] = []
+  const geometries = useMemo(() => {
+    const result: THREE.BufferGeometry[] = []
+
+    scene.updateMatrixWorld(true)
 
     scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        list.push(child as THREE.Mesh)
-      }
+      if (!(child as THREE.Mesh).isMesh) return
+
+      const mesh = child as THREE.Mesh
+      //console.log("MESH:", mesh.name)
+
+      const geo = mesh.geometry as THREE.BufferGeometry
+      if (!geo || !geo.attributes?.position) return
+
+      const cloned = geo.clone()
+      cloned.applyMatrix4(mesh.matrixWorld)
+
+      result.push(cloned)
     })
 
-    return list
+    return result
   }, [scene])
 
   return (
     <>
-      {/* 🌍 render visual */}
       <primitive object={scene} />
 
-      {/* 🧱 colisiones reales */}
-      {meshes.map((mesh, i) => (
-        <Collider key={i} mesh={mesh} />
+      {/* 🔥 collider por pieza */}
+      {geometries.map((geo, i) => (
+        <Collider key={i} geometry={geo} />
       ))}
     </>
   )

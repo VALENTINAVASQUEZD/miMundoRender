@@ -6,14 +6,19 @@ import App from "./App"
 // 🔑 Objeto persistente
 const keyState: Record<string, boolean> = {}
 
-// Eventos
-window.addEventListener("keydown", (e) => {
+// Eventos: `e.key` (teclado distinto / idioma) + `e.code` (posición física QWERTY)
+function setKeyDown(e: KeyboardEvent) {
   keyState[e.key.toLowerCase()] = true
-})
+  if (e.code) keyState[e.code] = true
+}
 
-window.addEventListener("keyup", (e) => {
+function setKeyUp(e: KeyboardEvent) {
   keyState[e.key.toLowerCase()] = false
-})
+  if (e.code) keyState[e.code] = false
+}
+
+window.addEventListener("keydown", setKeyDown)
+window.addEventListener("keyup", setKeyUp)
 
 // 👇 Exponer globalmente
 window.keyState = keyState
