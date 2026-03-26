@@ -4,7 +4,7 @@ import * as THREE from "three"
 import Collider from "./Collider"
 
 export default function Environment() {
-  const { scene } = useGLTF("/models/Plano_correcto.glb")
+  const { scene } = useGLTF("/models/mi_mundo.glb")
 
   const geometries = useMemo(() => {
     const result: THREE.BufferGeometry[] = []
